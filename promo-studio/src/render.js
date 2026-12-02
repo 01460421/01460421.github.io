@@ -6,7 +6,7 @@ const { pathToFileURL } = require('url');
 
 const STAGE = path.join(__dirname, '..', 'public', 'stage.html');
 
-async function render({ timeline, assetsDir, audioFile, outFile, onProgress = () => {}, log = () => {}, previewEvery = 0, onPreview }) {
+async function render({ timeline, assetsDir, audioFile, outFile, onProgress = () => {}, log = () => {}, previewEvery = 0, onPreview, from = 0, to = null }) {
   const { fps, duration, width, height } = timeline;
   const browser = await chromium.launch({ args: ['--hide-scrollbars', '--force-color-profile=srgb', '--allow-file-access-from-files'] });
   let ff;
@@ -18,7 +18,9 @@ async function render({ timeline, assetsDir, audioFile, outFile, onProgress = ()
     const info = await page.evaluate(([s, b]) => window.__init(s, b), [timeline, base]);
     log(`舞台就緒：${info.images} 張素材，${duration.toFixed(1)} 秒`);
 
-    const total = Math.round(duration * fps);
+    // 可只渲染一段（平行分段渲染用）：[from, to) 秒
+    const f0 = Math.round(from * fps), f1 = Math.round((to == null ? duration : Math.min(to, duration)) * fps);
+    const total = f1 - f0;
     const args = ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'mjpeg', '-i', '-'];
     if (audioFile) args.push('-i', audioFile);
     args.push('-c:v', 'libx264', '-preset', process.env.X264_PRESET || 'medium', '-crf', process.env.X264_CRF || '20', '-pix_fmt', 'yuv420p', '-r', String(fps));
@@ -31,7 +33,7 @@ async function render({ timeline, assetsDir, audioFile, outFile, onProgress = ()
 
     const t0 = Date.now();
     for (let i = 0; i < total; i++) {
-      await page.evaluate((t) => window.__seek(t), i / fps);
+      await page.evaluate((t) => window.__seek(t), (f0 + i) / fps);
       const buf = await page.screenshot({ type: 'jpeg', quality: 93 });
       if (!ff.stdin.write(buf)) await new Promise((r) => ff.stdin.once('drain', r));
       if (previewEvery && onPreview && i % previewEvery === 0) onPreview(buf, i / fps);

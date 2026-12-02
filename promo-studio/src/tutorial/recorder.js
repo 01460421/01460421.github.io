@@ -65,8 +65,8 @@ const OVERLAY = () => {
 };
 
 class Recorder {
-  constructor({ outDir, viewport = { width: 1600, height: 900 }, scale = 1.2, log = console.log, storage = {} }) {
-    this.outDir = outDir; this.viewport = viewport; this.scale = scale; this.log = log; this.storage = storage;
+  constructor({ outDir, viewport = { width: 1600, height: 900 }, scale = 1.2, log = console.log, storage = {}, setup = null }) {
+    this.setup = setup; this.outDir = outDir; this.viewport = viewport; this.scale = scale; this.log = log; this.storage = storage;
     this.frames = []; this.segments = []; this.cur = null; this.badgeText = '';
     this.events = [];   // 合成用：{ ts, type: 'cap'|'focus', text?, rect? }（rect 為 CSS px）
     fs.mkdirSync(path.join(outDir, 'frames'), { recursive: true });
@@ -76,6 +76,7 @@ class Recorder {
     this.browser = await chromium.launch({ args: ['--hide-scrollbars', '--force-color-profile=srgb'] });
     this.ctx = await this.browser.newContext({ viewport: this.viewport, deviceScaleFactor: this.scale, locale: 'zh-TW' });
     await this.ctx.addInitScript(OVERLAY);
+    if (this.setup) await this.setup(this.ctx);   // 例如攔截網址改讀本機檔案
     // 預先寫入 localStorage（例如關掉新手導覽、提示泡泡）
     await this.ctx.addInitScript((kv) => { try { for (const [k, v] of Object.entries(kv)) if (localStorage.getItem(k) == null) localStorage.setItem(k, v); } catch (e) {} }, this.storage);
     this.page = await this.ctx.newPage();
@@ -124,8 +125,8 @@ class Recorder {
   // ---- 動作 ----
   async _el(target) {
     if (typeof target !== 'string') return target;
-    const loc = this.page.locator(target).first();
-    await loc.waitFor({ state: 'visible', timeout: 8000 });
+    const loc = this.page.locator(target).filter({ visible: true }).first();
+    await loc.waitFor({ state: 'visible', timeout: this.findTimeout || 8000 });
     return loc;
   }
   async _rect(loc) {

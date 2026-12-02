@@ -90,8 +90,10 @@ const CH = [
       caps: [[0.6, 7, '班表圖下面直接有報班按鈕，按了填時段就能報。'], [7.8, 6, '綁定看板頻道後，每次異動都會在幾秒內重繪同一張置頂圖，不洗頻道。']] },
     { type: 'flow', dur: 17, kicker: 'GOOGLE SHEETS', title: 'Google 試算表同步。', steps: [['確認服務帳號', '設定卡片會顯示信箱'], ['共用給機器人', '貼上信箱，權限選編輯者'], ['貼上網址', '一張表給一個車隊'], ['檢查連線', '確認讀寫正常'], ['選同步方向', '以機器人或試算表為準'], ['開啟自動同步', '預設每 60 秒一輪']],
       caps: [[0.5, 8, '在網站「設定 → Google 試算表同步」照步驟卡片做完六步。'], [8.8, 8, '試算表每天一個分頁；表上被改過的格子寫回機器人，Discord 剛報的班不會被舊表蓋掉。']] },
-    { type: 'list', dur: 14, kicker: 'WEBSITE', title: '網站車隊頁。', cols: [380, 1200], rows: [['登入', 'Discord 或 Google；Google 要再綁定 Discord'], ['班表', '表格／看板；點空座位就能報班'], ['我要報班', '一次報或取消整段，跨午夜寫 22-26'], ['管理員', '拖拉排位、開班、代報、鎖班、複製班表'], ['車隊佔位', '先佔位，不算時數、不提醒、不簽到']],
-      caps: [[0.5, 13, '在 Discord 打 `/我的 網頁` 就能拿到車隊頁連結；網站和 Discord 走同一套規則。']] },
+  ]],
+  ['網頁排班', '不開 Discord，也能排班', [
+    { type: 'clip', id: 'web-member' },
+    { type: 'clip', id: 'web-admin' },
   ]],
   ['語音功能', '雙手在打歌，用說的', [
     { type: 'list', dur: 13, kicker: 'VOICE MODES', title: '三種互動模式。', cols: [300, 520, 760], rows: [['模式', '怎麼開始', '特性'], ['直接講（預設）', '直接說話', '每句都回'], ['對話模式', '喊「菜根」，說「掰掰」結束', '30 秒內免再喊'], ['即時對話', '`/語音 即時對話`', '延遲不到 1 秒，可以插話']],
@@ -121,24 +123,31 @@ push({ type: 'intro', dur: 4, small: '私車排班 · 語音 · 完整教學', b
 push({ type: 'hook', dur: 6, lines: ['一份班表。', 'Discord、網頁、試算表。', '同步。'] });
 CH.forEach(([title, sub, list], i) => {
   push({ type: 'chapter', dur: 3, n: i + 1, total: CH.length, title, sub, kicker: `CHAPTER ${String(i + 1).padStart(2, '0')}` });
-  for (const sc of list) push(sc);
+  for (const sc of list) push(sc);   // clip：實機錄影，不進舞台時間軸，之後插入
 });
 push({ type: 'outro', dur: 6, brand: '菜根機器人', line: '一份班表，三處同步。', cta: '開始排班', domain: 'project-sekai-center.com', iconStyle: 'mono' });
+const clips = [];
 let t = 0;
-for (const s of scenes) { s.start = t; if (s.caps) for (const [rt, d, text] of s.caps) caps.push({ t: t + rt, d, text }); t += s.dur; }
+for (const s of scenes) { if (s.type === 'clip') { clips.push({ id: s.id, at: t }); continue; } s.start = t; if (s.caps) for (const [rt, d, text] of s.caps) caps.push({ t: t + rt, d, text }); t += s.dur; }
+scenes.splice(0, scenes.length, ...scenes.filter((s) => s.type !== 'clip'));
 const timeline = {
   width: 1920, height: 1080, fps: 30, bpm: 120, duration: t, dropAt: 999, outroAt: t - 6,
   palette: { accent: 'hsl(152 62% 52%)', accent2: 'hsl(190 80% 55%)', accent3: 'hsl(48 95% 58%)' },
   lang: 'zh-Hant', calm: true, scenes, captions: caps, cuts: scenes.map((s) => ({ t: s.start, type: s.type })),
 };
 
-module.exports = { timeline };
+module.exports = { timeline, clips };
 
 if (require.main === module) {
   const J = path.join(ROOT, 'jobs', 'caigen');
   fs.mkdirSync(J, { recursive: true });
   console.log(`${(t / 60).toFixed(1)} 分鐘，${scenes.length} 個場景`);
   (async () => {
+    if (process.argv[2] === 'chunk') {
+      const [, , , from, to, out] = process.argv;
+      await render({ timeline, assetsDir: J, outFile: out, from: +from, to: +to });
+      return;
+    }
     if (process.argv[2] === 'stills') {
       const times = (process.argv[3] || '').split(',').filter(Boolean).map(Number);
       const f = await stills({ timeline, assetsDir: J, times, outPattern: path.join(J, 'st_%t.jpg') });
@@ -156,7 +165,46 @@ if (require.main === module) {
     const music = path.join(J, 'bgm.m4a');
     const r = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', ...list.flatMap((x) => ['-i', x]), '-filter_complex', fg, '-map', '[out]', '-c:a', 'aac', '-b:a', '192k', music]);
     if (r.status !== 0) throw new Error(r.stderr.toString());
-    await render({ timeline, assetsDir: J, audioFile: music, outFile: path.join(J, 'caigen-tutorial.mp4'), log: console.log, onProgress: (p, eta) => { if (Math.round(p * 100) % 5 === 0) process.stdout.write(`\r${Math.round(p * 100)}% 剩 ${Math.round(eta / 60)} 分 `); } });
+    // 舞台分段平行渲染（無聲），再把實機錄影插在對應位置，最後一起配樂
+    const N = Math.max(1, parseInt(process.env.CHUNKS || '3', 10));
+    const bounds = Array.from({ length: N + 1 }, (_, i) => Math.round((t * i / N) * 30) / 30);
+    const parts = await Promise.all(bounds.slice(0, -1).map((f, i) => new Promise((res, rej) => {
+      const out = path.join(J, `stage_${i}.mp4`);
+      if (process.env.REUSE_STAGE && fs.existsSync(out)) return res(out);
+      const p = require('child_process').spawn(process.execPath, [__filename, 'chunk', String(f), String(bounds[i + 1]), out], { stdio: ['ignore', 'ignore', 'inherit'] });
+      p.on('close', (c) => (c === 0 ? res(out) : rej(new Error('chunk ' + i))));
+    })));
+    // 依插入點切舞台：stage 時間 → 片段
+    const cutAt = [...new Set(clips.map((c) => c.at))];
+    const stageAll = path.join(J, 'stage_all.mp4');
+    fs.writeFileSync(path.join(J, 'stage_parts.txt'), parts.map((f) => `file '${f}'`).join('\n'));
+    let rr = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', path.join(J, 'stage_parts.txt'), '-c', 'copy', stageAll]);
+    if (rr.status !== 0) throw new Error(rr.stderr.toString());
+    const seq = []; let pos = 0;
+    cutAt.forEach((at, i) => {
+      const f = path.join(J, `sp_${i}.mp4`);
+      rr = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', stageAll, '-ss', String(pos), '-to', String(at), '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-pix_fmt', 'yuv420p', '-r', '30', '-an', f]);
+      if (rr.status !== 0) throw new Error(rr.stderr.toString());
+      seq.push(f); for (const c of clips.filter((c) => c.at === at)) seq.push(path.join(J, 'web', c.id + '.mp4'));
+      pos = at;
+    });
+    const tail = path.join(J, 'sp_tail.mp4');
+    rr = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', stageAll, '-ss', String(pos), '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-pix_fmt', 'yuv420p', '-r', '30', '-an', tail]);
+    if (rr.status !== 0) throw new Error(rr.stderr.toString());
+    seq.push(tail);
+    fs.writeFileSync(path.join(J, 'seq.txt'), seq.map((f) => `file '${f}'`).join('\n'));
+    const total = seq.reduce((a, f) => a + dur(f), 0);
+    // 配樂重做成總長
+    let fg2 = '', prev2 = '[0:a]'; const list2 = []; let sum2 = 0;
+    while (sum2 < total + 5) for (const tr of tracks) { list2.push(tr); sum2 += dur(tr) - XF; if (sum2 >= total + 5) break; }
+    for (let i = 1; i < list2.length; i++) { const o = i === list2.length - 1 ? '[mix]' : `[a${i}]`; fg2 += `${prev2}[${i}:a]acrossfade=d=${XF}:c1=tri:c2=tri${o};`; prev2 = o; }
+    fg2 += `[mix]atrim=0:${total},volume=0.32,afade=t=in:d=1.5,afade=t=out:st=${total - 4}:d=4[out]`;
+    rr = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', ...list2.flatMap((x) => ['-i', x]), '-filter_complex', fg2, '-map', '[out]', '-c:a', 'aac', '-b:a', '192k', music]);
+    if (rr.status !== 0) throw new Error(rr.stderr.toString());
+    rr = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', path.join(J, 'seq.txt'), '-i', music, '-map', '0:v', '-map', '1:a',
+      '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p', '-r', '30', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', path.join(J, 'caigen-tutorial.mp4')]);
+    if (rr.status !== 0) throw new Error(rr.stderr.toString());
+    console.log(`總長 ${(total / 60).toFixed(1)} 分`);
     console.log('\nDONE');
   })().catch((e) => { console.error(e); process.exit(1); });
 }
