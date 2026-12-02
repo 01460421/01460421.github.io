@@ -202,7 +202,7 @@ if (require.main === module) {
     rr = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', ...list2.flatMap((x) => ['-i', x]), '-filter_complex', fg2, '-map', '[out]', '-c:a', 'aac', '-b:a', '192k', music]);
     if (rr.status !== 0) throw new Error(rr.stderr.toString());
     rr = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', path.join(J, 'seq.txt'), '-i', music, '-map', '0:v', '-map', '1:a',
-      '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p', '-r', '30', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', path.join(J, 'caigen-tutorial.mp4')]);
+      '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-pix_fmt', 'yuv420p', '-r', '30', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', path.join(J, 'caigen-tutorial.mp4')]);
     if (rr.status !== 0) throw new Error(rr.stderr.toString());
     console.log(`總長 ${(total / 60).toFixed(1)} 分`);
     console.log('\nDONE');
