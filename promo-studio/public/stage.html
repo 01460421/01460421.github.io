@@ -124,6 +124,75 @@
   .t-rain .streak { background: linear-gradient(90deg, transparent, rgba(217,183,122,.9), transparent); box-shadow: none; height: 1px; }
   .t-rain #flash { display: none; }
   .t-rain #grain { opacity: .05; }
+
+  /* ===== 教學場景（宣傳片風格） ===== */
+  .gpanel { position: absolute; border-radius: 26px; background: rgba(28,28,30,.72); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+    box-shadow: 0 50px 120px rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,255,255,.09); overflow: hidden; }
+  .gpanel .ph { height: 64px; display: flex; align-items: center; gap: 12px; padding: 0 28px; border-bottom: 1px solid rgba(255,255,255,.07); color: #d1d1d6; font-size: 22px; font-weight: 600; }
+  .gpanel .ph .hash { color: #8e8e93; font-size: 26px; font-weight: 400; }
+  .gpanel .ph .sub { margin-left: auto; color: #8e8e93; font-size: 17px; font-weight: 500; }
+  .msg { position: absolute; left: 28px; right: 28px; display: flex; gap: 18px; }
+  .msg .av { flex: 0 0 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; font-size: 22px; font-weight: 800; color: #fff; }
+  .msg .mb { min-width: 0; flex: 1; }
+  .msg .nm { font-size: 20px; font-weight: 700; margin-bottom: 4px; display: flex; align-items: center; gap: 10px; }
+  .msg .nm .bot { font-size: 12px; font-weight: 800; letter-spacing: .06em; padding: 3px 7px; border-radius: 5px; background: var(--accent); color: #fff; }
+  .msg .nm .tm { font-size: 14px; color: #8e8e93; font-weight: 500; }
+  .msg .tx { font-size: 26px; color: #f2f2f7; line-height: 1.45; word-break: break-all; }
+  .msg .tx code { font-family: "SF Mono", Menlo, Consolas, monospace; background: rgba(255,255,255,.08); padding: 2px 8px; border-radius: 6px; font-size: 24px; }
+  .msg .caret { display: inline-block; width: 2px; height: 1em; background: var(--accent); vertical-align: -3px; margin-left: 2px; }
+  .emb { margin-top: 10px; border-radius: 12px; background: rgba(255,255,255,.05); border-left: 5px solid var(--accent); padding: 16px 22px; }
+  .emb .et { font-size: 23px; font-weight: 700; color: #fff; margin-bottom: 8px; }
+  .emb .ed { font-size: 20px; color: #c7c7cc; line-height: 1.5; margin-bottom: 8px; }
+  .emb .ef { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 22px; }
+  .emb .ef div b { display: block; font-size: 15px; color: #8e8e93; font-weight: 600; margin-bottom: 2px; }
+  .emb .ef div span { font-size: 21px; color: #f2f2f7; font-weight: 600; }
+  .btns { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+  .btns span { font-size: 18px; font-weight: 600; padding: 10px 18px; border-radius: 10px; background: rgba(255,255,255,.1); color: #f2f2f7; }
+  .btns span.p { background: var(--accent); color: #fff; }
+  .btns span.ok { background: #30d158; color: #fff; }
+  .btns span.press { transform: scale(.94); filter: brightness(1.25); }
+  /* 班表 */
+  .brd { position: absolute; }
+  .brd .hd { position: absolute; font-size: 17px; font-weight: 700; color: #8e8e93; letter-spacing: .06em; text-align: center; }
+  .brd .tm { position: absolute; font-size: 26px; font-weight: 800; color: #f2f2f7; font-variant-numeric: tabular-nums; }
+  .brd .cell { position: absolute; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 21px; font-weight: 700; white-space: nowrap; overflow: hidden; transition: none; }
+  .brd .cell.empty { box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.12); color: #636366; font-weight: 500; }
+  .brd .cell.run { background: rgba(100,210,255,.18); color: #64d2ff; }
+  .brd .cell.s6 { background: rgba(255,214,10,.2); color: #ffd60a; }
+  .brd .cell.push { background: rgba(255,255,255,.12); color: #f2f2f7; }
+  .brd .cell.team { background: rgba(10,132,255,.16); color: #64a8ff; box-shadow: inset 0 0 0 2px rgba(10,132,255,.6); }
+  .brd .cell.ext { background: rgba(191,90,242,.18); color: #da8fff; }
+  .brd .cell.hot { box-shadow: 0 0 0 3px var(--accent), 0 0 30px var(--accent); }
+  .brd .wait { position: absolute; font-size: 19px; color: #c7c7cc; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .brd .wait span { padding: 6px 12px; border-radius: 9px; background: rgba(255,255,255,.08); }
+  .brd .wait span.pd { border: 1.5px dashed rgba(255,255,255,.3); background: transparent; color: #aeaeb2; }
+  .brd .lock { position: absolute; font-size: 18px; font-weight: 700; color: #ff9f0a; padding: 6px 12px; border-radius: 9px; background: rgba(255,159,10,.15); }
+  .legend { position: absolute; display: flex; gap: 18px; font-size: 17px; color: #aeaeb2; }
+  .legend i { display: inline-block; width: 14px; height: 14px; border-radius: 4px; margin-right: 7px; vertical-align: -1px; }
+  /* 清單 */
+  .lrow { position: absolute; display: grid; align-items: baseline; gap: 24px; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,.07); }
+  .lrow .a { font-size: 27px; font-weight: 700; color: #f2f2f7; }
+  .lrow .a code, .lrow .b code { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: .92em; color: var(--accent); background: rgba(255,255,255,.06); padding: 2px 9px; border-radius: 7px; }
+  .lrow .b { font-size: 24px; color: #aeaeb2; line-height: 1.45; }
+  .lrow .c { font-size: 22px; color: #8e8e93; }
+  .lrow .ok { color: #30d158; } .lrow .ng { color: #ff453a; }
+  /* 流程 */
+  .fstep { position: absolute; border-radius: 22px; background: rgba(28,28,30,.7); box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); padding: 24px 22px; }
+  .fstep .n { font-size: 18px; font-weight: 800; color: var(--accent); letter-spacing: .1em; }
+  .fstep .t { font-size: 36px; font-weight: 800; color: #f2f2f7; margin-top: 8px; letter-spacing: -.01em; }
+  .fstep .d { font-size: 23px; color: #aeaeb2; margin-top: 8px; line-height: 1.45; }
+  .fstep.on { box-shadow: inset 0 0 0 2px var(--accent), 0 20px 60px rgba(0,0,0,.4), 0 0 50px color-mix(in srgb, var(--accent) 35%, transparent); }
+  .farrow { position: absolute; height: 2px; background: linear-gradient(90deg, rgba(255,255,255,.1), var(--accent)); }
+  /* 語音 */
+  .wave { position: absolute; display: flex; align-items: center; gap: 7px; }
+  .wave i { display: block; width: 9px; border-radius: 5px; background: linear-gradient(180deg, var(--accent2), var(--accent)); }
+  .vbub { position: absolute; border-radius: 22px; padding: 22px 30px; font-size: 30px; line-height: 1.45; }
+  .vbub.me { background: rgba(255,255,255,.1); color: #f2f2f7; }
+  .vbub.bot { background: color-mix(in srgb, var(--accent) 22%, rgba(28,28,30,.8)); color: #fff; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 50%, transparent); }
+  .vbub small { display: block; font-size: 17px; color: #aeaeb2; margin-bottom: 6px; font-weight: 600; letter-spacing: .04em; }
+  /* 全片字幕 */
+  #gcap { position: absolute; left: 160px; right: 160px; bottom: 46px; text-align: center; font-size: 30px; font-weight: 600; color: #f2f2f7; letter-spacing: .01em; line-height: 1.45; text-shadow: 0 2px 20px rgba(0,0,0,.6); }
+  #gcap span { display: inline-block; padding: 10px 26px; border-radius: 14px; background: rgba(0,0,0,.42); backdrop-filter: blur(10px); }
 </style>
 </head>
 <body>
@@ -133,6 +202,7 @@
   <div id="vignette"></div>
   <div id="grain"></div>
   <div id="flash"></div>
+  <div id="gcap"></div>
 </div>
 <script>
 (() => {
@@ -153,6 +223,8 @@
   const h = (tag, cls, parent, html) => { const el = document.createElement(tag); if (cls) el.className = cls; if (html != null) el.innerHTML = html; if (parent) parent.appendChild(el); return el; };
   const esc = (s) => String(s || '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const W = 1920, H = 1080;
+  // `指令` → <code>，其餘跳脫
+  const fmtText = (s) => String(s || '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\n/g, '<br>');
 
   // 逐字（中日韓）／逐詞（拉丁）拆分，做「模糊上浮」出場
   function tokens(text) { const out = []; const re = /\n|[⺀-鿿豈-﫿＀-￯　-〿]|[^\s⺀-鿿豈-﫿＀-￯　-〿]+\s*|\s+/g; let m; while ((m = re.exec(text))) out.push(m[0]); return out; }
@@ -470,6 +542,230 @@
       };
     },
 
+
+    // ---------- 教學：Discord 對話 ----------
+    chat(sc, d) {
+      const side = d.side || 'left';
+      const col = h('div', '', sc); col.style.cssText = `position:absolute;top:0;bottom:120px;width:560px;display:flex;flex-direction:column;justify-content:center;${side === 'left' ? 'left:120px' : 'right:110px'}`;
+      const kick = h('div', 'kicker', col); const kSp = reveal(kick, d.kicker || '');
+      const title = h('div', 'h-xl grad', col); title.style.margin = '18px 0 26px'; const tSp = reveal(title, d.title || '');
+      const body = h('div', 'body', col); body.textContent = d.body || '';
+      const pw = 1060, px = side === 'left' ? W - pw - 110 : 120;
+      const pn = h('div', 'gpanel', sc); Object.assign(pn.style, { left: px + 'px', top: '110px', width: pw + 'px', height: '760px' });
+      h('div', 'ph', pn, `<span class="hash">#</span>${esc(d.channel || '私車報班')}<span class="sub">${esc(d.server || '菜根車隊')}</span>`);
+      const COLORS = ['#ff9f0a', '#5e5ce6', '#30d158', '#ff375f', '#64d2ff', '#bf5af2'];
+      const msgs = (d.msgs || []).map((m, i) => {
+        const el = h('div', 'msg', pn);
+        const bot = m.who === 'bot';
+        const name = bot ? '菜根機器人' : (m.name || '小蛋糕');
+        const av = h('div', 'av', el); av.textContent = bot ? '菜' : name.charAt(0);
+        av.style.background = bot ? 'linear-gradient(135deg,var(--accent),var(--accent2))' : COLORS[(name.charCodeAt(0) + i) % COLORS.length];
+        const mb = h('div', 'mb', el);
+        h('div', 'nm', mb, `<span style="color:${bot ? '#fff' : COLORS[name.charCodeAt(0) % COLORS.length]}">${esc(name)}</span>${bot ? '<span class="bot">BOT</span>' : ''}<span class="tm">${esc(m.time || '今天 19:58')}</span>`);
+        const tx = h('div', 'tx', mb);
+        let emb = null, btn = null;
+        if (m.embed) {
+          emb = h('div', 'emb', mb); if (m.embed.color) emb.style.borderLeftColor = m.embed.color;
+          if (m.embed.title) h('div', 'et', emb, esc(m.embed.title));
+          if (m.embed.desc) h('div', 'ed', emb, esc(m.embed.desc).replace(/\n/g, '<br>'));
+          if (m.embed.fields) { const ef = h('div', 'ef', emb); for (const [k, v] of m.embed.fields) h('div', '', ef, `<b>${esc(k)}</b><span>${esc(v)}</span>`); }
+        }
+        if (m.buttons) { btn = h('div', 'btns', mb); m.buttons.forEach((b) => { const sp = h('span', b[0] === '*' ? 'p' : '', btn); sp.textContent = b.replace(/^\*/, ''); }); }
+        return { m, el, tx, emb, btn, bot };
+      });
+      return {
+        layout() {
+          fit(title, 560, 300, 80, 40); fit(body, 560, 260, 30, 20);
+          // 由下往上堆疊：先量高度
+          let y = 0; const H0 = 760 - 64 - 30;
+          for (const it of msgs) { it.tx.innerHTML = it.m.text ? fmtText(it.m.text) : ''; it.h = it.el.offsetHeight + 22; }
+          for (const it of msgs) { it.y = y; y += it.h; }
+          msgs.total = y; msgs.H0 = H0;
+        },
+        render(t, dur) {
+          playReveal(kSp, t, 0.1, 0.7, 0.5, 8); playReveal(tSp, t, 0.25, 0.8, 0.45, 14); fade(body, P(t, 0.8, 1.6, E.outCubic), 20);
+          pn.style.opacity = P(t, 0, 0.6, E.lin); pn.style.transform = `translateY(${(1 - P(t, 0, 0.9, E.outExpo)) * 60}px)`;
+          // 目前可見到第幾則 → 決定捲動
+          let bottom = 0;
+          msgs.forEach((it) => {
+            const st = it.m.t;
+            const on = t >= st;
+            it.el.style.display = on ? 'flex' : 'none';
+            if (!on) return;
+            const p = P(t, st, st + 0.5, E.outCubic);
+            it.el.style.opacity = it.bot ? p : 1;
+            it.el.style.transform = `translateY(${(1 - p) * (it.bot ? 24 : 0)}px)`;
+            if (!it.bot && it.m.text) {   // 使用者逐字輸入
+              const full = it.m.text, n = Math.floor(clamp((t - st) / Math.max(0.4, full.length * 0.07)) * full.length);
+              const typing = n < full.length;
+              it.tx.innerHTML = fmtText(full.slice(0, Math.max(n, 0))) + (typing ? '<span class="caret"></span>' : '');
+            }
+            if (it.btn) [...it.btn.children].forEach((b, i) => b.classList.toggle('press', it.m.press === i && t > st + (it.m.pressAt || 1.6) && t < st + (it.m.pressAt || 1.6) + 0.25));
+            if (it.btn && it.m.pressOk != null && t > st + (it.m.pressAt || 1.6) + 0.25) { const b = it.btn.children[it.m.pressOk]; if (b) b.className = 'ok'; }
+            bottom = it.y + it.h;
+          });
+          const off = Math.max(0, bottom - msgs.H0);
+          msgs.forEach((it) => { it.el.style.top = (64 + 24 + it.y - off) + 'px'; });
+        },
+      };
+    },
+
+    // ---------- 教學：班表座位動畫 ----------
+    board(sc, d) {
+      const head = h('div', '', sc); head.style.cssText = 'position:absolute;left:120px;top:70px;width:1680px';
+      const kick = h('div', 'kicker', head); const kSp = reveal(kick, d.kicker || '');
+      const title = h('div', 'h-xl grad', head); title.style.marginTop = '12px'; const tSp = reveal(title, d.title || '');
+      const cols = d.cols || ['P1', 'P2', 'P3', 'P4', 'P5'];
+      const rows = d.rows || ['20:00'];
+      const big = rows.length <= 2, RH = big ? 170 : 104, CH_ = big ? 120 : 70;
+      const pn = h('div', 'gpanel', sc); const PX = 120, PY = big ? 330 : 250, PW = 1680, PH = 110 + rows.length * RH;
+      Object.assign(pn.style, { left: PX + 'px', top: PY + 'px', width: PW + 'px', height: PH + 'px' });
+      const b = h('div', 'brd', pn); b.style.cssText = 'left:0;top:0;right:0;bottom:0';
+      const X0 = 200, CW = 210, G = 16;
+      h('div', 'hd', b, '時段').style.cssText += ';left:40px;top:30px;width:120px;text-align:left';
+      cols.forEach((c, i) => { const e = h('div', 'hd', b, esc(c)); Object.assign(e.style, { left: X0 + i * (CW + G) + 'px', top: '30px', width: CW + 'px' }); });
+      const extraX = X0 + cols.length * (CW + G);
+      if (d.extra) { const e = h('div', 'hd', b, esc(d.extra)); Object.assign(e.style, { left: extraX + 'px', top: '30px', width: (PW - extraX - 30) + 'px', textAlign: 'left' }); }
+      const cells = rows.map((r, ri) => {
+        const y = 80 + ri * RH;
+        const tm = h('div', 'tm', b, esc(r)); Object.assign(tm.style, { left: '40px', top: y + (CH_ / 2) - 6 + 'px', fontSize: big ? '34px' : '26px' });
+        const cs = cols.map((c, ci) => { const e = h('div', 'cell empty', b); Object.assign(e.style, { left: X0 + ci * (CW + G) + 'px', top: y + 10 + 'px', width: CW + 'px', height: CH_ + 'px', fontSize: big ? '27px' : '21px', borderRadius: big ? '18px' : '14px' }); e.textContent = '空'; return e; });
+        const wait = h('div', 'wait', b); Object.assign(wait.style, { left: extraX + 'px', top: y + 18 + 'px', width: (PW - extraX - 30) + 'px', fontSize: big ? '23px' : '19px', flexDirection: big ? 'column' : 'row', alignItems: 'flex-start' });
+        const lock = h('div', 'lock', b); Object.assign(lock.style, { left: (X0 + 4 * (CW + G) + 20) + 'px', top: y + CH_ + 18 + 'px', display: 'none', fontSize: big ? '21px' : '18px' }); lock.textContent = '🔒 滿班自動鎖';
+        return { cs, wait, lock };
+      });
+      const lg = h('div', 'legend', sc); lg.style.cssText += `;left:${PX}px;top:${PY + PH + 26}px`;
+      lg.innerHTML = [['run', '跑者'], ['s6', 'S6'], ['push', '推手'], ['ext', '外援'], ['team', '車隊佔位']].map(([k, n]) => `<span><i class="lg-${k}"></i>${n}</span>`).join('');
+      const LC = { run: 'rgba(100,210,255,.5)', s6: 'rgba(255,214,10,.6)', push: 'rgba(255,255,255,.35)', ext: 'rgba(191,90,242,.6)', team: 'rgba(10,132,255,.7)' };
+      lg.querySelectorAll('i').forEach((i) => { i.style.background = LC[i.className.slice(3)]; });
+      const ops = (d.ops || []).slice().sort((a, b) => a.t - b.t);
+      return {
+        layout() { fit(title, 1600, 120, 76, 40); },
+        render(t, dur) {
+          playReveal(kSp, t, 0.1, 0.7, 0.5, 8); playReveal(tSp, t, 0.25, 0.8, 0.45, 14);
+          pn.style.opacity = P(t, 0, 0.6, E.lin); pn.style.transform = `translateY(${(1 - P(t, 0, 0.9, E.outExpo)) * 50}px)`;
+          lg.style.opacity = P(t, 0.6, 1.2, E.lin);
+          // 依時間套用操作，重建狀態
+          const st = rows.map(() => ({ c: cols.map(() => null), w: [], lock: false }));
+          const hot = new Set();
+          for (const o of ops) {
+            if (o.t > t) break;
+            const r = st[o.r || 0];
+            if (o.set) for (const [ci, v] of Object.entries(o.set)) { r.c[ci] = v; if (t - o.t < 0.9) hot.add((o.r || 0) + ':' + ci); }
+            if (o.wait !== undefined) r.w = o.wait;
+            if (o.lock !== undefined) r.lock = o.lock;
+          }
+          st.forEach((r, ri) => {
+            r.c.forEach((v, ci) => {
+              const e = cells[ri].cs[ci];
+              const cls = v ? v.k : 'empty';
+              const key = ri + ':' + ci;
+              e.className = 'cell ' + cls + (hot.has(key) ? ' hot' : '');
+              e.textContent = v ? v.n : '空';
+              const op = ops.filter((o) => o.r === ri && o.set && o.set[ci] !== undefined && o.t <= t).pop();
+              const p = op ? P(t, op.t, op.t + 0.45, E.outBack) : 1;
+              e.style.transform = `scale(${lerp(0.6, 1, clamp(p, 0, 1.2))})`;
+            });
+            cells[ri].wait.innerHTML = r.w.map((x) => `<span class="${x.startsWith('?') ? 'pd' : ''}">${esc(x.replace(/^\?/, ''))}</span>`).join('');
+            cells[ri].lock.style.display = r.lock ? 'block' : 'none';
+          });
+        },
+      };
+    },
+
+    // ---------- 教學：清單（名詞、寫法、設定、常見問題） ----------
+    list(sc, d) {
+      const head = h('div', '', sc); head.style.cssText = 'position:absolute;left:150px;top:80px;width:1620px';
+      const kick = h('div', 'kicker', head); const kSp = reveal(kick, d.kicker || '');
+      const title = h('div', 'h-xl grad', head); title.style.marginTop = '12px'; const tSp = reveal(title, d.title || '');
+      const cols = d.cols || [380, 1200];
+      const items = (d.rows || []).map((r, i) => {
+        const e = h('div', 'lrow', sc); e.style.gridTemplateColumns = cols.map((c) => c + 'px').join(' ');
+        r.forEach((cell, ci) => { const c = h('div', ['a', 'b', 'c'][ci] || 'b', e); c.innerHTML = fmtText(String(cell)); });
+        return e;
+      });
+      return {
+        layout() {
+          fit(title, 1600, 120, 76, 40);
+          const top = 80 + head.offsetHeight + 40, avail = 1080 - top - 140;
+          const n = items.length, rowH = Math.min(96, avail / Math.max(1, n));
+          const fs = clamp(rowH * 0.3, 18, 27);
+          items.forEach((e, i) => { e.style.left = '150px'; e.style.top = (top + i * rowH) + 'px'; e.style.width = '1620px';
+            e.querySelectorAll('.a').forEach((x) => (x.style.fontSize = fs + 'px')); e.querySelectorAll('.b,.c').forEach((x) => (x.style.fontSize = (fs * 0.88) + 'px')); });
+        },
+        render(t, dur) {
+          playReveal(kSp, t, 0.1, 0.7, 0.5, 8); playReveal(tSp, t, 0.25, 0.8, 0.45, 14);
+          const st = d.stagger || Math.min(0.9, (dur - 3) / Math.max(1, items.length) * 0.5);
+          items.forEach((e, i) => { const p = P(t, 0.9 + i * st, 1.5 + i * st, E.outCubic); e.style.opacity = p; e.style.transform = `translateX(${(1 - p) * 40}px)`; });
+        },
+      };
+    },
+
+    // ---------- 教學：流程 ----------
+    flow(sc, d) {
+      const head = h('div', '', sc); head.style.cssText = 'position:absolute;left:150px;top:90px;width:1620px';
+      const kick = h('div', 'kicker', head); const kSp = reveal(kick, d.kicker || '');
+      const title = h('div', 'h-xl grad', head); title.style.marginTop = '12px'; const tSp = reveal(title, d.title || '');
+      const steps = d.steps || [];
+      const perRow = steps.length > 4 ? Math.ceil(steps.length / 2) : steps.length;
+      const gap = 44, w = (1620 - gap * (perRow - 1)) / perRow;
+      const els = steps.map((s, i) => {
+        const r = Math.floor(i / perRow), c = i % perRow;
+        const e = h('div', 'fstep', sc);
+        Object.assign(e.style, { left: 150 + c * (w + gap) + 'px', top: 340 + r * 290 + 'px', width: w + 'px', height: '240px' });
+        h('div', 'n', e, String(i + 1).padStart(2, '0'));
+        h('div', 't', e, esc(s[0])); if (s[1]) h('div', 'd', e, esc(s[1]));
+        let ar = null;
+        if (c < perRow - 1 && i < steps.length - 1) { ar = h('div', 'farrow', sc); Object.assign(ar.style, { left: 150 + c * (w + gap) + w + 4 + 'px', top: 340 + r * 290 + 120 + 'px', width: gap - 8 + 'px' }); }
+        return { e, ar };
+      });
+      return {
+        layout() { fit(title, 1600, 120, 76, 40); },
+        render(t, dur) {
+          playReveal(kSp, t, 0.1, 0.7, 0.5, 8); playReveal(tSp, t, 0.25, 0.8, 0.45, 14);
+          const st = (dur - 2.4) / Math.max(1, els.length);
+          els.forEach(({ e, ar }, i) => {
+            const t0 = 1 + i * st, p = P(t, t0, t0 + 0.6, E.outExpo);
+            e.style.opacity = 0.15 + 0.85 * p; e.style.transform = `translateY(${(1 - p) * 30}px)`;
+            e.classList.toggle('on', t >= t0 && t < t0 + st + 0.2);
+            if (ar) ar.style.opacity = P(t, t0 + 0.3, t0 + 0.7);
+          });
+        },
+      };
+    },
+
+    // ---------- 教學：語音 ----------
+    voice(sc, d) {
+      const head = h('div', '', sc); head.style.cssText = 'position:absolute;left:150px;top:90px;width:1620px';
+      const kick = h('div', 'kicker', head); const kSp = reveal(kick, d.kicker || '');
+      const title = h('div', 'h-xl grad', head); title.style.marginTop = '12px'; const tSp = reveal(title, d.title || '');
+      const wv = h('div', 'wave', sc); wv.style.cssText += ';left:150px;top:340px;height:160px';
+      const bars = Array.from({ length: 48 }, () => h('i', '', wv));
+      const lines = (d.lines || []).map((l) => {
+        const e = h('div', 'vbub ' + (l.who === 'bot' ? 'bot' : 'me'), sc);
+        e.innerHTML = `<small>${esc(l.label || (l.who === 'bot' ? '菜根機器人（語音回覆）' : '小蛋糕（語音）'))}</small><span class="vt"></span>` + (l.buttons ? `<div class="btns">${l.buttons.map((b) => `<span class="${b[0] === '*' ? 'p' : ''}">${esc(b.replace(/^\*/, ''))}</span>`).join('')}</div>` : '');
+        e.style.maxWidth = '1100px';
+        return { l, e, vt: e.querySelector('.vt') };
+      });
+      return {
+        layout() { fit(title, 1600, 120, 76, 40); let y = 560; lines.forEach((x) => { x.vt.textContent = x.l.text; x.e.style.top = y + 'px'; x.e.style[x.l.who === 'bot' ? 'right' : 'left'] = '150px'; y += x.e.offsetHeight + 24; x.vt.textContent = ''; }); },
+        render(t, dur) {
+          playReveal(kSp, t, 0.1, 0.7, 0.5, 8); playReveal(tSp, t, 0.25, 0.8, 0.45, 14);
+          // 說話時聲波起伏
+          const speaking = lines.find((x) => x.l.who !== 'bot' && t >= x.l.t - 1.2 && t < x.l.t + 0.2);
+          const botTalk = lines.find((x) => x.l.who === 'bot' && t >= x.l.t && t < x.l.t + 2.5);
+          bars.forEach((b, i) => { const a = speaking || botTalk ? 0.35 + 0.65 * Math.abs(Math.sin(t * 7 + i * 0.7) * Math.sin(t * 3.1 + i * 0.33)) : 0.06 + 0.04 * Math.sin(t * 2 + i); b.style.height = (12 + a * 140) + 'px'; b.style.opacity = speaking || botTalk ? 1 : 0.4; });
+          wv.style.filter = botTalk ? 'hue-rotate(-30deg)' : 'none';
+          lines.forEach((x) => {
+            const on = t >= x.l.t; x.e.style.display = on ? 'block' : 'none'; if (!on) return;
+            const p = P(t, x.l.t, x.l.t + 0.5, E.outCubic); x.e.style.opacity = p; x.e.style.transform = `translateY(${(1 - p) * 20}px)`;
+            const n = Math.floor(clamp((t - x.l.t) / Math.max(0.5, x.l.text.length * 0.06)) * x.l.text.length);
+            x.vt.textContent = x.l.text.slice(0, n);
+          });
+        },
+      };
+    },
+
     // 教學片的章節卡：大號章節數字、標題、副標、章節進度條
     chapter(sc, d) {
       const num = h('div', '', sc);
@@ -630,7 +926,7 @@
   }
   function renderBg(t, type) {
     if (S && S.theme === 'rain') { drawRain(t); return; }
-    const strong = { chapter: 0.42, intro: 0.55, hook: 0.45, outro: 0.5, wall: 0.25, scroll: 0.35, mobile: 0.4, grid: 0.35 }[type] ?? 0.22;
+    const strong = { chat: 0.3, board: 0.28, list: 0.3, flow: 0.32, voice: 0.4, chapter: 0.42, intro: 0.55, hook: 0.45, outro: 0.5, wall: 0.25, scroll: 0.35, mobile: 0.4, grid: 0.35 }[type] ?? 0.22;
     const cfg = [[0.3, 0.35, 0.21, 0.13], [0.7, 0.6, 0.17, 0.23], [0.5, 0.2, 0.11, 0.19]];
     const calm = S && S.calm ? 0.4 : 1;
     orbs.forEach((o, i) => {
@@ -697,6 +993,14 @@
     const big = active.d.type === 'hero' || active.d.type === 'outro' || active.d.type === 'feature';
     if (big) S._flash = Math.max(S._flash, (active.d.type === 'feature' ? 0.08 : 0.3) * (1 - clamp(lt / 0.18)));
     document.getElementById('flash').style.opacity = S._flash;
+    // 全片字幕
+    if (S.captions) {
+      let c = null; for (const x of S.captions) { if (x.t <= t && t < x.t + x.d) c = x; }
+      const g = document.getElementById('gcap');
+      const txt = c ? c.text : '';
+      if (g.dataset.t !== txt) { g.innerHTML = txt ? `<span>${fmtText(txt)}</span>` : ''; g.dataset.t = txt; }
+      g.style.opacity = c ? Math.min(clamp((t - c.t) / 0.25), clamp((c.t + c.d - t) / 0.25)) : 0;
+    }
     renderBg(t, active.d.type);
     const g = document.getElementById('grain');
     const fr = Math.floor(t * 24);
